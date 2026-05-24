@@ -1,0 +1,28 @@
+Найти:
+curl http://127.0.0.1:5000/api/v1/customers/
+curl http://127.0.0.1:5000/api/v1/orders/4
+
+Добавить:
+curl -u user:money -X POST http://127.0.0.1:5000/api/v1/customers/ -H "Content-Type: application/json" -d "{\"id\":\"TEST-100\",\"name\":\"Ivan Ivanov\"}"
+curl -u user:money -X POST http://127.0.0.1:5000/api/v1/orders/ -H "Content-Type: application/json" -d "{\"order_id\":\"ORD-021\",\"order_date\":\"2024-01-10\",\"customer_id\":\"TEST-100\",\"product_id\":\"FUR-BO-10001798\",\"sale\":200,\"discount\":0.1}"
+
+Обновить:
+curl -u user:money -X PUT http://127.0.0.1:5000/api/v1/orders/103 -H "Content-Type: application/json" -d "{\"order_id\":\"ORD-121\",\"order_date\":\"2024-01-15\",\"customer_id\":\"TEST-100\",\"product_id\":\"FUR-BO-10001798\",\"sale\":300,\"discount\":0.2}"
+
+Удалить:
+curl -u user:money -X DELETE http://127.0.0.1:5000/api/v1/orders/TEST-100
+curl -u user:money -X DELETE http://127.0.0.1:5000/api/v1/orders/101
+
+
+Статистика:
+1. По категориям 
+curl http://127.0.0.1:5000/api/v1/aggregate/category/
+
+2. Статистика по штатам
+curl http://127.0.0.1:5000/api/v1/aggregate/state/
+
+3. Статистика по товарам
+curl http://127.0.0.1:5000/api/v1/aggregate/product/
+
+4. Все товары
+curl http://127.0.0.1:5000/api/v1/aggregate/all-products/
